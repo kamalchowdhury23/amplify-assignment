@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS GenAI App</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AWS Amplify + Generative AI</h1>
+        <p>Ask the AI anything (Powered by Amazon Bedrock)</p>
+        
+        <textarea id="userInput" placeholder="Type your prompt here..."></textarea>
+        <button id="submitBtn">Generate Response</button>
+
+        <div id="loader" class="hidden">Thinking...</div>
+        <div id="responseArea"></div>
+    </div>
+
+    <script type="module">
+        // Note: In a real AWS setup, you would import Amplify here
+        const btn = document.getElementById('submitBtn');
+        const input = document.getElementById('userInput');
+        const output = document.getElementById('responseArea');
+        const loader = document.getElementById('loader');
+
+        btn.addEventListener('click', async () => {
+            const prompt = input.value;
+            if(!prompt) return alert("Please enter a prompt!");
+
+            loader.classList.remove('hidden');
+            output.innerText = "";
+
+            // This is where your AWS Amplify Logic goes
+            // For the assignment, you'll use: await client.queries.askAI({prompt})
+            
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                output.innerText = "Check your browser console! To make this work, ensure you have deployed your Amplify backend and linked your amplify_outputs.json.";
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
